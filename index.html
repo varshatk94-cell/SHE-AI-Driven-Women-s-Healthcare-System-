@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHE-Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght:wght@400;500;600;700&family=Playfair+Display:wght:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="SHE-Care home">
+          <span class="brand-mark">S</span>
+          <span>SHE-Care</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">⌂</span><span>Overview</span>
+          </button>
+          <button class="nav-item" data-view="cycle">
+            <span class="nav-icon">◴</span><span>Cycle tracker</span>
+          </button>
+          <button class="nav-item" data-view="pregnancy">
+            <span class="nav-icon">♡</span><span>Pregnancy</span>
+          </button>
+          <button class="nav-item" data-view="appointments">
+            <span class="nav-icon">▦</span><span>Appointments</span>
+          </button>
+          <button class="nav-item" data-view="profile">
+            <span class="nav-icon">♙</span><span>My profile</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" id="logoutButton">
+            <span class="nav-icon">↪</span><span>Log out</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+          <div class="greeting">
+            <p id="todayLabel"></p>
+            <h1 id="pageTitle">Good morning, <span id="headerName">Sofia</span></h1>
+          </div>
+          <button class="avatar-button" data-view="profile" aria-label="Open profile">
+            <span id="avatarInitials">SJ</span>
+          </button>
+        </header>
+
+        <div id="authScreen" class="auth-screen hidden">
+          <div class="auth-card">
+            <div class="auth-brand">
+              <span class="brand-mark large">S</span>
+              <h2>SHE-Care</h2>
+              <p>Your health, in one caring place.</p>
+            </div>
+            <div class="auth-tabs">
+              <button class="auth-tab active" data-auth="login">Log in</button>
+              <button class="auth-tab" data-auth="register">Create account</button>
+            </div>
+            <p class="auth-message hidden" id="authMessage"></p>
+            <form id="loginForm" class="auth-form">
+              <label>Email address<input type="email" id="loginEmail" placeholder="you@example.com" required /></label>
+              <label>Password<input type="password" id="loginPassword" placeholder="Your password" required minlength="6" /></label>
+              <button class="primary-button" type="submit">Log in</button>
+            </form>
+            <form id="registerForm" class="auth-form hidden">
+              <label>Full name<input type="text" id="registerName" placeholder="Sofia Johnson" required /></label>
+              <label>Email address<input type="email" id="registerEmail" placeholder="you@example.com" required /></label>
+              <label>Password<input type="password" id="registerPassword" placeholder="At least 6 characters" required minlength="6" /></label>
+              <button class="primary-button" type="submit">Create account</button>
+            </form>
+          </div>
+        </div>
+
+        <section id="dashboardView" class="view active">
+          <div class="dashboard-grid">
+            <article class="card cycle-summary">
+              <div class="card-heading">
+                <div><p class="eyebrow">Cycle</p><h2>Today's overview</h2></div>
+                <button class="text-button" data-view="cycle">View tracker →</button>
+              </div>
+              <div class="cycle-status">
+                <div class="cycle-ring">
+                  <div><strong id="cycleDay">12</strong><span>day</span></div>
+                </div>
+                <div class="status-details">
+                  <span class="status-pill" id="cyclePhase">Fertile window</span>
+                  <h3 id="nextPeriodText">Next period in 16 days</h3>
+                  <p id="nextPeriodDate">Estimated for January 8</p>
+                </div>
+              </div>
+              <div class="mini-calendar" id="dashboardCalendar"></div>
+            </article>
+
+            <article class="card insight-card">
+              <div class="card-heading"><div><p class="eyebrow">Daily insight</p><h2>For you</h2></div></div>
+              <div class="insight-icon">☀</div>
+              <h3>Gentle movement</h3>
+              <p>A 20-minute walk can help ease bloating and support your mood.</p>
+            </article>
+
+            <article class="card pregnancy-summary">
+              <div class="card-heading">
+                <div><p class="eyebrow">Pregnancy</p><h2 id="dashboardPregnancyTitle">Pregnancy guidance</h2></div>
+                <button class="text-button" data-view="pregnancy">Explore →</button>
+              </div>
+              <div id="dashboardPregnancyContent" class="pregnancy-preview">
+                <div class="pregnancy-art">♡</div>
+                <div><strong>Know what to expect</strong><p>Find stage-based guidance, symptom tips and warning signs.</p></div>
+              </div>
+            </article>
+
+            <article class="card quick-log">
+              <div class="card-heading"><div><p class="eyebrow">Quick log</p><h2>How are you feeling?</h2></div></div>
+              <div class="symptom-options" id="quickSymptoms">
+                <button data-symptom="Cramps">Cramps</button>
+                <button data-symptom="Headache">Headache</button>
+                <button data-symptom="Bloating">Bloating</button>
+                <button data-symptom="Fatigue">Fatigue</button>
+              </div>
+              <p class="saved-message" id="quickLogMessage"></p>
+            </article>
+
+            <article class="card appointment-summary">
+              <div class="card-heading">
+                <div><p class="eyebrow">Antenatal care</p><h2>Next appointment</h2></div>
+                <button class="text-button" data-view="appointments">View all →</button>
+              </div>
+              <div id="dashboardAppointmentContent" class="appointment-preview"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="cycleView" class="view">
+          <div class="section-heading">
+            <div><p class="eyebrow">Menstrual health</p><h2>Cycle tracker</h2></div>
+            <button class="primary-button compact" id="openPeriodModal">+ Log period</button>
+          </div>
+          <div class="cycle-layout">
+            <article class="card calendar-card">
+              <div class="calendar-toolbar">
+                <button class="icon-button" id="previousMonth" aria-label="Previous month">‹</button>
+                <h3 id="calendarMonth"></h3>
+                <button class="icon-button" id="nextMonth" aria-label="Next month">›</button>
+              </div>
+              <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="calendar-grid" id="cycleCalendar"></div>
+            </article>
+            <aside class="cycle-side">
+              <article class="card prediction-card">
+                <p class="eyebrow">Your prediction</p>
+                <h3 id="predictionTitle">Next period</h3>
+                <div class="prediction-date"><strong id="predictionDay">8</strong><span id="predictionMonth">Jan</span></div>
+                <p id="predictionRange">Estimated 5-day window</p>
+              </article>
+              <article class="card">
+                <div class="card-heading"><h3>Recent cycles</h3></div>
+                <div id="cycleHistory" class="cycle-history"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="pregnancyView" class="view">
+          <div class="section-heading">
+            <div><p class="eyebrow">Pregnancy care</p><h2>Pregnancy guidance</h2></div>
+          </div>
+          <div class="module-tabs" role="tablist" aria-label="Pregnancy guidance topics">
+            <button class="module-tab active" type="button" data-pregnancy-tab="weekly" role="tab" aria-selected="true">Week-by-week guide</button>
+            <button class="module-tab" type="button" data-pregnancy-tab="monthly" role="tab" aria-selected="false">Month-by-month tips</button>
+          </div>
+          <section id="weeklyGuide" class="pregnancy-tab-panel">
+            <div class="pregnancy-controls">
+              <label for="pregnancyWeek">Pregnancy week
+                <select id="pregnancyWeek"></select>
+              </label>
+              <p class="guide-hint">Choose a week to explore; this guide does not calculate your gestational age.</p>
+            </div>
+            <div id="pregnancyContent" class="pregnancy-content"></div>
+          </section>
+          <section id="monthlyGuide" class="pregnancy-tab-panel hidden">
+            <div class="pregnancy-controls">
+              <label for="pregnancyMonth">Pregnancy month
+                <select id="pregnancyMonth"></select>
+              </label>
+              <p class="guide-hint">Month ranges are approximate and can vary between pregnancy-dating systems.</p>
+            </div>
+            <div id="monthlyPregnancyContent" class="pregnancy-content"></div>
+          </section>
+          <p class="medical-disclaimer">This educational guide is general information, not a diagnosis or a substitute for care from your maternity team. Pregnancy timing and care needs vary; contact a qualified clinician for personal advice or urgent symptoms.</p>
+        </section>
+
+        <section id="appointmentsView" class="view">
+          <div class="section-heading">
+            <div><p class="eyebrow">Pregnancy care</p><h2>Antenatal appointments</h2></div>
+            <button class="primary-button compact" id="openAppointmentModal">+ Add appointment</button>
+          </div>
+          <article class="card appointment-intro">
+            <h3>Keep your prenatal visits organized</h3>
+            <p>Add upcoming checkups, scan visits, and other appointments. Your entries are saved in this browser on this device.</p>
+          </article>
+          <div id="appointmentList" class="appointment-list"></div>
+        </section>
+
+        <section id="profileView" class="view">
+          <div class="section-heading"><div><p class="eyebrow">Account</p><h2>My profile</h2></div></div>
+          <div class="profile-layout">
+            <article class="card profile-card">
+              <div class="profile-avatar" id="profileAvatar">SJ</div>
+              <h3 id="profileName">Sofia Johnson</h3>
+              <p id="profileEmail">sofia@example.com</p>
+              <button class="secondary-button" id="editProfileButton">Edit profile</button>
+            </article>
+            <article class="card profile-details">
+              <h3>Personal information</h3>
+              <form id="profileForm">
+                <div class="form-grid">
+                  <label>Full name<input type="text" id="profileNameInput" /></label>
+                  <label>Email address<input type="email" id="profileEmailInput" /></label>
+                  <label>Date of birth<input type="date" id="profileDobInput" /></label>
+                  <label>Blood group
+                    <select id="profileBloodInput">
+                      <option value="">Select</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="primary-button compact" type="submit">Save changes</button>
+                <p class="saved-message" id="profileSavedMessage"></p>
+              </form>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="periodModal">
+      <form id="periodForm" method="dialog">
+        <div class="modal-heading"><div><p class="eyebrow">Cycle entry</p><h3>Log your period</h3></div><button type="button" class="icon-button" id="closePeriodModal">×</button></div>
+        <div class="form-grid">
+          <label>Start date<input type="date" id="periodStart" required /></label>
+          <label>End date<input type="date" id="periodEnd" required /></label>
+        </div>
+        <fieldset>
+          <legend>Symptoms</legend>
+          <div class="checkbox-list">
+            <label><input type="checkbox" value="Cramps" /> Cramps</label>
+            <label><input type="checkbox" value="Headache" /> Headache</label>
+            <label><input type="checkbox" value="Bloating" /> Bloating</label>
+            <label><input type="checkbox" value="Fatigue" /> Fatigue</label>
+            <label><input type="checkbox" value="Mood changes" /> Mood changes</label>
+          </div>
+        </fieldset>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelPeriodModal">Cancel</button><button type="submit" class="primary-button compact">Save entry</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="appointmentModal">
+      <form id="appointmentForm" method="dialog">
+        <div class="modal-heading">
+          <div><p class="eyebrow">Antenatal care</p><h3>Add appointment</h3></div>
+          <button type="button" class="icon-button" id="closeAppointmentModal" aria-label="Close">×</button>
+        </div>
+        <div class="form-grid">
+          <label>Appointment type
+            <select id="appointmentTitle" required>
+              <option value="" disabled selected>Select appointment type</option>
+              <option value="Antenatal checkup">Antenatal checkup</option>
+              <option value="Ultrasound scan">Ultrasound scan</option>
+              <option value="Blood test">Blood test</option>
+              <option value="Urine test">Urine test</option>
+              <option value="Screening test">Screening test</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Midwife consultation">Midwife consultation</option>
+              <option value="Specialist consultation">Specialist consultation</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Date<input type="date" id="appointmentDate" required /></label>
+          <label>Time<input type="time" id="appointmentTime" /></label>
+          <label>Clinic<input type="text" id="appointmentClinic" list="clinicSuggestions" placeholder="Search or type a clinic" maxlength="100" /></label>
+          <label>Clinician<input type="text" id="appointmentClinician" list="clinicianSuggestions" placeholder="Search or type a name" maxlength="100" /></label>
+        </div>
+        <p class="form-hint">Suggestions are examples; you can enter your own clinic or clinician.</p>
+        <label id="customAppointmentTypeField" class="appointment-notes-label hidden">Custom appointment type<input type="text" id="customAppointmentTitle" maxlength="80" placeholder="Enter appointment type" /></label>
+        <label class="appointment-notes-label">Notes<textarea id="appointmentNotes" rows="3" maxlength="500" placeholder="Questions to ask or details to remember"></textarea></label>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelAppointmentModal">Cancel</button><button type="submit" class="primary-button compact">Save appointment</button></div>
+      </form>
+    </dialog>
+
+    <datalist id="clinicSuggestions">
+      <option value="SHE-Care Women's Health Clinic"></option>
+      <option value="Sunrise Maternity Centre"></option>
+      <option value="Mother &amp; Child Care Centre"></option>
+      <option value="City Women's Hospital"></option>
+    </datalist>
+    <datalist id="clinicianSuggestions">
+      <option value="Dr. Ananya Sharma"></option>
+      <option value="Dr. Priya Mehta"></option>
+      <option value="Dr. Neha Kapoor"></option>
+      <option value="Midwife Asha Rao"></option>
+    </datalist>
+
+    <script src="app.js"></script>
+  </body>
+</html>
